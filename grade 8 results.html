@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>📋 STUDENT RANKING | Academic Results</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8f7f4;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+      padding: 1.5rem;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background: #1a1d23;
+    }
+
+    body.dark-mode .ranking-container {
+      background: #21252b;
+      border-color: #3a3d44;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    body.dark-mode .header {
+      border-bottom-color: #3a3d44;
+    }
+
+    body.dark-mode h1 {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .title-icon {
+      color: #b0b0b0;
+    }
+
+    body.dark-mode .info-badge {
+      background: #2a2d35;
+      border-color: #3a3d44;
+      color: #c0c0c0;
+    }
+
+    body.dark-mode .info-badge i {
+      color: #a0a0a0;
+    }
+
+    body.dark-mode .top-card {
+      background: #282c34;
+      border-color: #3a3d44;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    body.dark-mode .top-card:hover {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dark-mode .first-place {
+      border-color: #c4a040;
+      background: #2a2820;
+    }
+    body.dark-mode .second-place {
+      border-color: #7a7a7a;
+      background: #282828;
+    }
+    body.dark-mode .third-place {
+      border-color: #a0622e;
+      background: #2a2520;
+    }
+
+    body.dark-mode .rank-label {
+      color: #a0a0a0;
+    }
+    body.dark-mode .first-place .rank-label { color: #c4a040; }
+    body.dark-mode .second-place .rank-label { color: #9a9a9a; }
+    body.dark-mode .third-place .rank-label { color: #b8783e; }
+
+    body.dark-mode .rank-number-large {
+      color: #d0d0d0;
+    }
+    body.dark-mode .first-place .rank-number-large { color: #c4a040; }
+    body.dark-mode .second-place .rank-number-large { color: #b0b0b0; }
+    body.dark-mode .third-place .rank-number-large { color: #b8783e; }
+
+    body.dark-mode .student-name-top {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .marks-display {
+      background: #2a2d35;
+      border-color: #3a3d44;
+      color: #c0c0c0;
+    }
+
+    body.dark-mode .id-display {
+      color: #888;
+    }
+
+    body.dark-mode .ranking-table-wrapper {
+      border-color: #3a3d44;
+    }
+
+    body.dark-mode .table-header {
+      background: #282c34;
+      color: #b0b0b0;
+      border-bottom-color: #3a3d44;
+    }
+
+    body.dark-mode .table-body {
+      background: #21252b;
+    }
+
+    body.dark-mode .table-body::-webkit-scrollbar-track {
+      background: #2a2d35;
+    }
+    body.dark-mode .table-body::-webkit-scrollbar-thumb {
+      background: #4a4d55;
+    }
+
+    body.dark-mode .table-row {
+      border-bottom-color: #2a2d35;
+    }
+
+    body.dark-mode .table-row:hover {
+      background: #282c34;
+    }
+
+    body.dark-mode .rank-cell {
+      color: #c0c0c0;
+    }
+
+    body.dark-mode .name-cell {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .marks-cell {
+      color: #c0c0c0;
+    }
+
+    body.dark-mode .id-cell {
+      color: #888;
+    }
+
+    body.dark-mode .footer {
+      color: #777;
+      border-top-color: #3a3d44;
+    }
+
+    body.dark-mode .search-input {
+      background: #282c34;
+      border-color: #3a3d44;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .search-input::placeholder {
+      color: #777;
+    }
+
+    body.dark-mode .search-input:focus {
+      border-color: #5a5d64;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.05);
+    }
+
+    body.dark-mode .dark-mode-toggle {
+      background: #282c34;
+      border-color: #3a3d44;
+      color: #c0c0c0;
+    }
+
+    body.dark-mode .dark-mode-toggle:hover {
+      background: #3a3d44;
+    }
+
+    body.dark-mode .clear-search {
+      color: #999;
+    }
+
+    body.dark-mode .no-results {
+      color: #999;
+    }
+
+    .ranking-container {
+      width: 100%;
+      max-width: 900px;
+      background: #ffffff;
+      border: 1px solid #d0d0d0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+      border-radius: 6px;
+      padding: 2rem 2rem 1.5rem;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+      transition: border-color 0.3s ease;
+    }
+
+    .title-section {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-icon {
+      font-size: 1.6rem;
+      color: #4a4a4a;
+      transition: color 0.3s ease;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #2c2c2c;
+      letter-spacing: 0.5px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .info-badge {
+      background: #f5f5f5;
+      border: 1px solid #d0d0d0;
+      border-radius: 3px;
+      padding: 0.35rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #4a4a4a;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .info-badge i {
+      color: #5a5a5a;
+      font-size: 0.7rem;
+      transition: color 0.3s ease;
+    }
+
+    .dark-mode-toggle {
+      background: #f5f5f5;
+      border: 1px solid #d0d0d0;
+      border-radius: 3px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      color: #4a4a4a;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .dark-mode-toggle:hover {
+      background: #e8e8e8;
+    }
+
+    /* Search Section */
+    .search-section {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 0.9rem;
+      color: #2c2c2c;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #a0a0a0;
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.04);
+    }
+
+    .search-input::placeholder {
+      color: #aaa;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #999;
+      font-size: 0.9rem;
+      padding: 0.2rem;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .clear-search:hover {
+      color: #555;
+    }
+
+    .clear-search.visible {
+      display: block;
+    }
+
+    .search-icon {
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .result-count {
+      font-size: 0.75rem;
+      color: #888;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+
+    /* Top 3 Section */
+    .top-three-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .top-card {
+      background: #fafafa;
+      border-radius: 5px;
+      padding: 1.3rem 1.2rem 1rem;
+      text-align: center;
+      flex: 1 1 140px;
+      max-width: 170px;
+      border: 1px solid #d5d5d5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .top-card:hover {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .first-place {
+      border: 2px solid #b8960c;
+      background: #fffef9;
+    }
+    .second-place {
+      border: 2px solid #8a8a8a;
+      background: #fdfdfd;
+    }
+    .third-place {
+      border: 2px solid #a0622e;
+      background: #fefaf7;
+    }
+
+    .rank-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #6b6b6b;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+    .first-place .rank-label { color: #8b6914; }
+    .second-place .rank-label { color: #5e5e5e; }
+    .third-place .rank-label { color: #8b5e3c; }
+
+    .rank-number-large {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #2c2c2c;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      transition: color 0.3s ease;
+    }
+    .first-place .rank-number-large { color: #8b6914; }
+    .second-place .rank-number-large { color: #5a5a5a; }
+    .third-place .rank-number-large { color: #8b5e3c; }
+
+    .student-name-top {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #2c2c2c;
+      margin: 0.3rem 0;
+      text-transform: capitalize;
+      transition: color 0.3s ease;
+    }
+
+    .marks-display {
+      background: #f0f0f0;
+      border-radius: 3px;
+      padding: 0.25rem 0.7rem;
+      font-weight: 700;
+      color: #3a3a3a;
+      display: inline-block;
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+      border: 1px solid #d5d5d5;
+      transition: all 0.3s ease;
+    }
+
+    .id-display {
+      font-size: 0.7rem;
+      color: #777;
+      margin-top: 0.3rem;
+      transition: color 0.3s ease;
+    }
+
+    /* Ranking Table */
+    .ranking-table-wrapper {
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 60px 1fr 80px 70px;
+      padding: 0.65rem 1rem;
+      background: #f5f5f5;
+      color: #4a4a4a;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #d0d0d0;
+      transition: all 0.3s ease;
+    }
+
+    .table-body {
+      max-height: 480px;
+      overflow-y: auto;
+      background: #ffffff;
+      transition: background 0.3s ease;
+    }
+
+    .table-body::-webkit-scrollbar {
+      width: 5px;
+    }
+    .table-body::-webkit-scrollbar-track {
+      background: #f0f0f0;
+      transition: background 0.3s ease;
+    }
+    .table-body::-webkit-scrollbar-thumb {
+      background: #c0c0c0;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 80px 70px;
+      padding: 0.6rem 1rem;
+      align-items: center;
+      border-bottom: 1px solid #eeeeee;
+      transition: all 0.2s ease;
+    }
+
+    .table-row:hover {
+      background: #fafaf9;
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .rank-cell {
+      font-weight: 700;
+      color: #3a3a3a;
+      font-size: 0.9rem;
+      text-align: center;
+      transition: color 0.3s ease;
+    }
+
+    .name-cell {
+      font-weight: 600;
+      color: #2c2c2c;
+      font-size: 0.9rem;
+      text-transform: capitalize;
+      transition: color 0.3s ease;
+    }
+
+    .marks-cell {
+      font-weight: 700;
+      color: #3a3a3a;
+      text-align: center;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .id-cell {
+      text-align: center;
+      color: #777;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 2rem;
+      color: #888;
+      font-style: italic;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      color: #888;
+      font-weight: 500;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-top: 1px solid #e8e8e8;
+      padding-top: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 600px) {
+      .ranking-container { padding: 1.2rem 0.8rem; }
+      h1 { font-size: 1.2rem; }
+      .table-header, .table-row {
+        grid-template-columns: 45px 1fr 55px 50px;
+        font-size: 0.7rem;
+        padding: 0.5rem 0.6rem;
+      }
+      .top-card { max-width: 120px; padding: 0.8rem 0.6rem; }
+      .rank-number-large { font-size: 2.2rem; }
+      .header-right { gap: 0.4rem; }
+      .search-section { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ranking-container">
+    
+    <!-- Header -->
+    <div class="header">
+      <div class="title-section">
+        <div class="title-icon">
+          <i class="fas fa-list-ol"></i>
+        </div>
+        <h1>Student Ranking</h1>
+      </div>
+      <div class="header-right">
+        <div class="info-badge" id="studentCount">
+          <i class="fas fa-circle"></i>
+          <span>61 STUDENTS</span>
+        </div>
+        <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+          <span>Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+      <i class="fas fa-search search-icon"></i>
+      <input 
+        type="text" 
+        class="search-input" 
+        id="searchInput" 
+        placeholder="Search by student name..."
+        autocomplete="off"
+      />
+      <button class="clear-search" id="clearSearch" title="Clear search">
+        <i class="fas fa-times"></i>
+      </button>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <!-- Top 3 Section -->
+    <div class="top-three-section" id="topThreeContainer"></div>
+
+    <!-- Ranking Table -->
+    <div class="ranking-table-wrapper">
+      <div class="table-header">
+        <span>RANK</span>
+        <span>STUDENT NAME</span>
+        <span>MARKS</span>
+        <span>ID</span>
+      </div>
+      <div class="table-body" id="rankingTableBody"></div>
+    </div>
+
+    <div class="footer">
+      <span><i class="far fa-file-alt"></i> Academic Results</span>
+      <span><i class="far fa-clock"></i> Sorted by Total Marks</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- STUDENT DATA (sorted by marks, largest to smallest) -----
+      const students = [
+        ["Anita", 895, 263],
+        ["Hildah", 810, 276],
+        ["Trizah", 803, 210],
+        ["Alex", 785, 260],
+        ["Adrian Migiro", 774, 242],
+        ["Blessing", 765, 226],
+        ["Monique", 757, 233],
+        ["Natalie", 744, 224],
+        ["Damien", 741, 207],
+        ["Sandra", 733, 228],
+        ["Arnold R", 717, 244],
+        ["Tiffanie", 714, 203],
+        ["Derrick", 713, 225],
+        ["Promise", 713, 243],
+        ["Elosleen", 712, 289],
+        ["Patrick", 709, 251],
+        ["Emmanuel Mutua", 709, 199],
+        ["Levis", 708, 232],
+        ["Precious", 708, 218],
+        ["Andrew", 707, 202],
+        ["Mercy", 690, 277],
+        ["Claris", 688, 206],
+        ["Arthur", 677, 287],
+        ["Adrian Musyoka", 674, 278],
+        ["Mark", 673, 279],
+        ["Myra", 669, 215],
+        ["Esther", 664, 234],
+        ["Elvis", 660, 283],
+        ["Bryden", 654, 227],
+        ["Brightone", 643, 252],
+        ["Emmanuel Makao", 639, 200],
+        ["Salsabila", 635, 259],
+        ["Miranda", 634, 240],
+        ["Kyle", 621, 258],
+        ["Collins", 614, 212],
+        ["Melanie Mang'ao", 607, 269],
+        ["Sean", 599, 261],
+        ["Blessing", 598, 221],
+        ["Fadhili Ywaya", 598, 230],
+        ["Deborah", 595, 265],
+        ["Israel", 589, 216],
+        ["Stacy", 586, 219],
+        ["Derrick Mwanzia", 575, 209],
+        ["Nettoh", 569, 275],
+        ["Melchizedek", 563, 204],
+        ["Cindy", 553, 205],
+        ["Jaderose", 543, 239],
+        ["Romould", 536, 236],
+        ["Emmanuel Muthama", 532, 250],
+        ["Ivy", 531, 268],
+        ["James", 524, 196],
+        ["Roy", 522, 281],
+        ["Sebastian", 512, 220],
+        ["Wellington", 503, 290],
+        ["Glen", 502, 208],
+        ["Peace", 474, 282],
+        ["Sakinah", 458, 198],
+        ["Nzinga", 451, 257],
+        ["Leo", 442, 211],
+        ["Melanie", 424, 241],
+        ["Hope", 394, 222]
+      ];
+
+      // State
+      let darkMode = false;
+      let searchQuery = '';
+
+      // DOM elements
+      const body = document.body;
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearch');
+      const resultCount = document.getElementById('resultCount');
+      const studentCountBadge = document.getElementById('studentCount');
+      const topThreeContainer = document.getElementById('topThreeContainer');
+      const rankingTableBody = document.getElementById('rankingTableBody');
+
+      // Filter students based on search query
+      function getFilteredStudents() {
+        if (!searchQuery.trim()) {
+          return students;
+        }
+        const query = searchQuery.toLowerCase().trim();
+        return students.filter(student => 
+          student[0].toLowerCase().includes(query)
+        );
+      }
+
+      // Render Top 3 (always shows overall top 3, not filtered)
+      function renderTopThree() {
+        if (!topThreeContainer) return;
+        topThreeContainer.innerHTML = '';
+
+        const top3 = students.slice(0, 3);
+        const displayOrder = [top3[1], top3[0], top3[2]]; // 2nd, 1st, 3rd
+        const placeClasses = ['second-place', 'first-place', 'third-place'];
+        const placeLabels = ['SECOND PLACE', 'FIRST PLACE', 'THIRD PLACE'];
+        const rankNumbers = ['2', '1', '3'];
+
+        displayOrder.forEach((student, idx) => {
+          const [name, marks, id] = student;
+          const card = document.createElement('div');
+          card.className = `top-card ${placeClasses[idx]}`;
+
+          card.innerHTML = `
+            <div class="rank-label">${placeLabels[idx]}</div>
+            <div class="rank-number-large">${rankNumbers[idx]}</div>
+            <div class="student-name-top">${name}</div>
+            <div class="marks-display">${marks} marks</div>
+            <div class="id-display">ID: ${id}</div>
+          `;
+          topThreeContainer.appendChild(card);
+        });
+      }
+
+      // Render ranking table
+      function renderTable() {
+        if (!rankingTableBody) return;
+        rankingTableBody.innerHTML = '';
+
+        const filteredStudents = getFilteredStudents();
+
+        // Update result count
+        if (searchQuery.trim()) {
+          resultCount.textContent = `Found: ${filteredStudents.length} student(s)`;
+        } else {
+          resultCount.textContent = '';
+        }
+
+        // Update student count badge
+        if (studentCountBadge) {
+          studentCountBadge.innerHTML = `<i class="fas fa-circle"></i><span>${filteredStudents.length} STUDENTS</span>`;
+        }
+
+        if (filteredStudents.length === 0) {
+          const noResults = document.createElement('div');
+          noResults.className = 'no-results';
+          noResults.textContent = 'No students found matching your search.';
+          rankingTableBody.appendChild(noResults);
+          return;
+        }
+
+        filteredStudents.forEach((student) => {
+          const [name, marks, id] = student;
+          // Find original rank from the full students array
+          const originalRank = students.findIndex(s => s[2] === id) + 1;
+
+          let rankStyle = '';
+          if (originalRank === 1) {
+            rankStyle = 'color:#8b6914; font-weight:900;';
+          } else if (originalRank === 2) {
+            rankStyle = 'color:#5a5a5a; font-weight:900;';
+          } else if (originalRank === 3) {
+            rankStyle = 'color:#8b5e3c; font-weight:900;';
+          }
+
+          const row = document.createElement('div');
+          row.className = 'table-row';
+
+          row.innerHTML = `
+            <div class="rank-cell" style="${rankStyle}">${originalRank}</div>
+            <div class="name-cell">${name}</div>
+            <div class="marks-cell">${marks}</div>
+            <div class="id-cell">${id}</div>
+          `;
+          rankingTableBody.appendChild(row);
+        });
+      }
+
+      // Toggle dark mode
+      function toggleDarkMode() {
+        darkMode = !darkMode;
+        if (darkMode) {
+          body.classList.add('dark-mode');
+          darkModeToggle.innerHTML = '<i class="fas fa-sun"></i><span>Light</span>';
+        } else {
+          body.classList.remove('dark-mode');
+          darkModeToggle.innerHTML = '<i class="fas fa-moon"></i><span>Dark</span>';
+        }
+        // Re-render to apply dark mode styles to dynamic content
+        renderTopThree();
+        renderTable();
+      }
+
+      // Handle search input
+      function handleSearch() {
+        searchQuery = searchInput.value;
+        if (searchQuery.trim()) {
+          clearSearchBtn.classList.add('visible');
+        } else {
+          clearSearchBtn.classList.remove('visible');
+        }
+        renderTable();
+      }
+
+      // Clear search
+      function clearSearch() {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.remove('visible');
+        resultCount.textContent = '';
+        if (studentCountBadge) {
+          studentCountBadge.innerHTML = '<i class="fas fa-circle"></i><span>61 STUDENTS</span>';
+        }
+        renderTable();
+        searchInput.focus();
+      }
+
+      // Event listeners
+      darkModeToggle.addEventListener('click', toggleDarkMode);
+      searchInput.addEventListener('input', handleSearch);
+      clearSearchBtn.addEventListener('click', clearSearch);
+
+      // Initial render
+      renderTopThree();
+      renderTable();
+
+      console.log("📋 Student Ranking loaded with dark mode and search functionality.");
+    })();
+  </script>
+</body>
+</html>
